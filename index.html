@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dream Bites Bahawalpur</title>
+
+<style>
+
+/* ====================================
+RESET
+==================================== */
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+scroll-behavior:smooth;
+}
+
+body{
+font-family:Arial, Helvetica, sans-serif;
+background:#0a0a0a;
+color:#fff;
+}
+
+/* ====================================
+CONTAINER
+==================================== */
+.container{
+max-width:1400px;
+margin:auto;
+padding:0 15px;
+}
+
+/* ====================================
+HEADER
+==================================== */
+header{
+background:#000;
+position:sticky;
+top:0;
+z-index:999;
+border-bottom:1px solid rgba(255,255,255,0.08);
+}
+
+.top-header{
+display:grid;
+grid-template-columns:220px 1fr 130px;
+align-items:center;
+gap:15px;
+padding:14px 0;
+}
+
+.logo{
+font-size:24px;
+font-weight:bold;
+color:#ff2a2a;
+}
+
+.search{
+display:flex;
+justify-content:center;
+}
+
+.search input{
+width:100%;
+max-width:500px;
+padding:11px 16px;
+border-radius:30px;
+border:none;
+outline:none;
+font-size:14px;
+}
+
+.icons{
+display:flex;
+justify-content:flex-end;
+gap:10px;
+}
+
+.icon{
+width:38px;
+height:38px;
+border-radius:50%;
+background:#1a1a1a;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:18px;
+cursor:pointer;
+}
+
+/* ====================================
+CATEGORY BAR
+==================================== */
+.categories{
+display:flex;
+gap:10px;
+overflow-x:auto;
+padding:12px 0;
+background:#000;
+}
+
+.categories::-webkit-scrollbar{
+height:4px;
+}
+
+.cat{
+flex:0 0 auto;
+padding:8px 16px;
+background:#1a1a1a;
+border-radius:25px;
+font-size:13px;
+cursor:pointer;
+white-space:nowrap;
+}
+
+.cat.active{
+background:#ff2a2a;
+}
+
+/* ====================================
+HERO
+==================================== */
+.hero{
+margin:20px 0;
+padding:40px;
+border-radius:20px;
+background:linear-gradient(135deg,#000,#111,#ff1d1d);
+display:grid;
+grid-template-columns:1fr 420px;
+gap:20px;
+align-items:center;
+}
+
+.hero h1{
+font-size:48px;
+margin-bottom:10px;
+}
+
+.hero p{
+font-size:16px;
+line-height:1.8;
+color:#eee;
+margin-bottom:20px;
+}
+
+.btns{
+display:flex;
+gap:12px;
+flex-wrap:wrap;
+}
+
+.btn{
+padding:12px 22px;
+border-radius:30px;
+text-decoration:none;
+font-weight:bold;
+display:inline-block;
+}
+
+.red{
+background:#ff2a2a;
+color:#fff;
+}
+
+.green{
+background:#25D366;
+color:#fff;
+}
+
+.hero img{
+width:100%;
+height:320px;
+object-fit:cover;
+border-radius:18px;
+}
+
+/* ====================================
+PRODUCTS
+==================================== */
+.products{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:15px;
+padding-bottom:25px;
+}
+
+.card{
+background:#111;
+border-radius:16px;
+overflow:hidden;
+border:1px solid rgba(255,255,255,0.05);
+transition:0.2s;
+}
+
+.card:hover{
+transform:translateY(-5px);
+}
+
+.card img{
+width:100%;
+height:220px;
+object-fit:cover;
+}
+
+.card-body{
+padding:12px;
+}
+
+.title{
+font-size:15px;
+font-weight:bold;
+margin-bottom:8px;
+min-height:42px;
+}
+
+.price{
+font-size:18px;
+font-weight:bold;
+color:#ff3838;
+}
+
+.desc{
+font-size:12px;
+color:#aaa;
+margin-top:5px;
+}
+
+/* ====================================
+FOOTER
+==================================== */
+footer{
+background:#000;
+margin-top:35px;
+border-top:1px solid rgba(255,255,255,0.08);
+}
+
+.footer-wrap{
+padding:30px 0;
+}
+
+.footer-top{
+text-align:center;
+margin-bottom:20px;
+}
+
+.footer-top h3{
+font-size:28px;
+color:#ff2a2a;
+margin-bottom:8px;
+}
+
+.footer-top p{
+font-size:14px;
+color:#bbb;
+max-width:800px;
+margin:auto;
+line-height:1.8;
+}
+
+.footer-links{
+display:flex;
+justify-content:center;
+gap:30px;
+flex-wrap:wrap;
+margin:20px 0;
+}
+
+.footer-links a{
+color:#aaa;
+text-decoration:none;
+font-size:14px;
+}
+
+.footer-links a:hover{
+color:#fff;
+}
+
+.contact-box{
+text-align:center;
+line-height:2;
+font-size:14px;
+color:#ccc;
+}
+
+.bottom{
+border-top:1px solid #222;
+margin-top:20px;
+padding-top:15px;
+text-align:center;
+font-size:12px;
+color:#777;
+}
+
+/* ====================================
+RESPONSIVE
+==================================== */
+@media(max-width:1100px){
+.products{
+grid-template-columns:repeat(3,1fr);
+}
+
+.hero{
+grid-template-columns:1fr;
+}
+}
+
+@media(max-width:700px){
+
+.top-header{
+grid-template-columns:auto 1fr auto;
+gap:8px;
+}
+
+.logo{
+font-size:18px;
+}
+
+.search input{
+max-width:170px;
+}
+
+.products{
+grid-template-columns:repeat(2,1fr);
+}
+
+.card img{
+height:150px;
+}
+
+.hero{
+padding:22px;
+}
+
+.hero h1{
+font-size:28px;
+}
+
+.hero img{
+height:220px;
+}
+
+.footer-links{
+gap:14px;
+}
+
+}
+
+</style>
+</head>
+<body>
+
+<header>
+<div class="container">
+
+<div class="top-header">
+
+<div class="logo">Dream Bites</div>
+
+<div class="search">
+<input type="text" placeholder="Search menu...">
+</div>
+
+<div class="icons">
+<div class="icon">📞</div>
+<div class="icon">🛒</div>
+</div>
+
+</div>
+
+<div class="categories" id="categoryBar"></div>
+
+</div>
+</header>
+
+<div class="container">
+
+<!-- HERO -->
+<section class="hero">
+
+<div>
+<h1>Fresh Taste In Bahawalpur</h1>
+
+<p>
+Premium Burgers, Sandwiches, Rolls, Fries and Ice Rolls.
+Freshly cooked delicious food with fast service.
+</p>
+
+<div class="btns">
+<a href="tel:03038558620" class="btn red">📞 Order Now</a>
+<a href="https://wa.me/923038558620" class="btn green">🟢 WhatsApp</a>
+</div>
+
+</div>
+
+<img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd">
+
+</section>
+
+<!-- PRODUCTS -->
+<section class="products" id="products"></section>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+<div class="container footer-wrap">
+
+<div class="footer-top">
+<h3>Dream Bites</h3>
+<p>
+Best fast food point in Bahawalpur serving juicy burgers,
+crispy fries, sandwiches, rolls and tasty desserts.
+</p>
+</div>
+
+<div class="footer-links">
+<a href="#">Burgers</a>
+<a href="#">Sandwiches</a>
+<a href="#">Rolls</a>
+<a href="#">Fries</a>
+<a href="#">Ice Rolls</a>
+</div>
+
+<div class="contact-box">
+📍 Noor Mahal Rd, near Luqman Tikka Restaurant, Trust Colony, Bahawalpur <br>
+📞 Call: 0303 8558620 <br>
+🟢 WhatsApp: 0303 8558620
+</div>
+
+<div class="bottom">
+© 2026 Dream Bites Bahawalpur
+</div>
+
+</div>
+</footer>
+
+<script>
+
+const images = {
+
+burgers:[
+"https://images.unsplash.com/photo-1568901346375-23c9450c58cd",
+"https://images.unsplash.com/photo-1550547660-d9450f859349",
+"https://images.unsplash.com/photo-1572802419224-296b0aeee0d9"
+],
+
+sandwich:[
+"https://images.unsplash.com/photo-1528735602780-2552fd46c7af",
+"https://images.unsplash.com/photo-1553909489-cd47e0907980",
+"https://images.unsplash.com/photo-1482049016688-2d3e1b311543"
+],
+
+rolls:[
+"https://images.unsplash.com/photo-1617196034796-73dfa7b1fd56",
+"https://images.unsplash.com/photo-1604908176997-4317c7c3f8c2",
+"https://images.unsplash.com/photo-1628294896516-7d2d0f48a3d5"
+],
+
+ice:[
+"https://images.unsplash.com/photo-1570197788417-0e82375c9371",
+"https://images.unsplash.com/photo-1563805042-7684c019e1cb",
+"https://images.unsplash.com/photo-1629385701021-fcd568a74357"
+],
+
+fries:[
+"https://images.unsplash.com/photo-1576107232684-1279f390859f",
+"https://images.unsplash.com/photo-1518013431117-eb1465fa5752",
+"https://images.unsplash.com/photo-1630384060421-cb20d0e0649d"
+]
+
+};
+
+const store={
+all:[],
+burgers:[],
+sandwich:[],
+rolls:[],
+ice:[],
+fries:[]
+};
+
+function make(cat,title,total){
+
+for(let i=1;i<=total;i++){
+
+const item={
+name:title+" "+i,
+price:Math.floor(Math.random()*400)+250,
+img:images[cat][i % images[cat].length],
+desc:"Fresh delicious food"
+};
+
+store[cat].push(item);
+store.all.push(item);
+
+}
+}
+
+make("burgers","Zinger Burger",10);
+make("sandwich","Club Sandwich",10);
+make("rolls","Chicken Roll",10);
+make("ice","Ice Roll",10);
+make("fries","Loaded Fries",10);
+
+const cats=["all","burgers","sandwich","rolls","ice","fries"];
+const bar=document.getElementById("categoryBar");
+
+cats.forEach((cat,index)=>{
+
+const btn=document.createElement("div");
+btn.className="cat";
+btn.innerText=cat.toUpperCase();
+
+if(index===0) btn.classList.add("active");
+
+btn.onclick=()=>{
+document.querySelectorAll(".cat").forEach(x=>x.classList.remove("active"));
+btn.classList.add("active");
+render(cat);
+};
+
+bar.appendChild(btn);
+
+});
+
+function render(cat){
+
+const box=document.getElementById("products");
+box.innerHTML="";
+
+store[cat].forEach(item=>{
+
+box.innerHTML+=`
+<div class="card">
+<img src="${item.img}">
+<div class="card-body">
+<div class="title">${item.name}</div>
+<div class="price">Rs ${item.price}</div>
+<div class="desc">${item.desc}</div>
+</div>
+</div>
+`;
+
+});
+
+}
+
+render("all");
+
+</script>
+
+</body>
+</html>
